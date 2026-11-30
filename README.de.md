@@ -1,8 +1,8 @@
+<h1 align="center">Syno Mount</h1>
+
 <p align="center">
   <img src="assets/branding/icon.svg" alt="Syno-Mount-Icon: ein Ordner mit einem NAS darin, mit SSH verschlossen" width="128">
 </p>
-
-<h1 align="center">Syno Mount</h1>
 
 > Deutsche Fassung. Englisches Original: [README.md](README.md)
 

@@ -1,8 +1,8 @@
+<h1 align="center">Syno Mount</h1>
+
 <p align="center">
   <img src="assets/branding/icon.svg" alt="Syno Mount icon: a shared folder holding a NAS, locked by SSH" width="128">
 </p>
-
-<h1 align="center">Syno Mount</h1>
 
 > English original. German version: [README.de.md](README.de.md)
 
