@@ -4,7 +4,9 @@
   <img src="assets/branding/icon.svg" alt="Syno-Mount-Icon: ein Ordner mit einem NAS darin, mit SSH verschlossen" width="128">
 </p>
 
-> Deutsche Fassung. Englisches Original: [README.md](README.md)
+<p align="center">
+  Deutsche Fassung. Englisches Original: <a href="README.md">README.md</a>
+</p>
 
 **Syno Mount** bindet die Freigaben eines **Synology-NAS** unter **Linux** (per **SSHFS**) und **Windows** (als Netzlaufwerke über **rclone** und **WinFsp**) ein, eingerichtet von einem geführten Assistenten. Die Ordner sind unterwegs verschlüsselt, behalten Unix-Rechte und Zeitstempel, funktionieren im LAN und über das Internet, werden bei der Anmeldung eingebunden und kommen nach Standby oder Netzwechsel zurück.
 

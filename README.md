@@ -4,7 +4,9 @@
   <img src="assets/branding/icon.svg" alt="Syno Mount icon: a shared folder holding a NAS, locked by SSH" width="128">
 </p>
 
-> English original. German version: [README.de.md](README.de.md)
+<p align="center">
+  English original. German version: <a href="README.de.md">README.de.md</a>
+</p>
 
 **Syno Mount** mounts the shared folders of a **Synology NAS** on **Linux** (over **SSHFS**) and **Windows** (as network drives through **rclone** and **WinFsp**), set up by a guided assistant. Folders are encrypted on the way, keep Unix permissions and timestamps, work on the LAN and over the internet, mount at login and come back after suspend or a network change.
 
