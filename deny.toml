@@ -7,6 +7,8 @@ all-features = true
 [advisories]
 version = 2
 yanked = "deny"
+# Also for crates pulled in by others; newer cargo-deny versions only look at direct ones.
+unmaintained = "all"
 ignore = [
   # Unmaintained, not vulnerable: a compile-time proc macro pulled in by gtk-rs 0.18,
   # which Tauri 2 needs on Linux. Remove once Tauri moves to newer gtk bindings.
