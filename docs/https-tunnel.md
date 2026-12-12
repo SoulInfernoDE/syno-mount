@@ -89,7 +89,7 @@ pub struct Tunnel {
 
 Old configuration files stay valid (`#[serde(default)]`).
 
-**Transport in `syno-ssh`.** A small module opens either TCP or TLS (rustls with the ring backend, as with russh; no aws-lc). Setup, host key scan and the key installation use it through `russh::client::connect_stream`, so the assistant works through the tunnel too.
+**Transport in `syno-ssh`.** A small module opens either TCP or TLS (rustls with aws-lc-rs, as with russh; the post-quantum key exchange X25519MLKEM768 is offered first, the classic groups after it). Setup, host key scan and the key installation use it through `russh::client::connect_stream`, so the assistant works through the tunnel too.
 
 **`syno-mount tunnel <id> <route>`.** A headless command that connects stdin/stdout to TLS. On Linux sshfs gets `-o ProxyCommand=<program> tunnel <id> internet`; host key alias, pinned key type and everything else stay as they are.
 
@@ -138,7 +138,7 @@ The documentation will carry the same for Traefik (TCP router with `HostSNI` or 
 3. Device certificates (mTLS) with export and fingerprint.
 4. Proxy configuration to copy, for nginx, Traefik and HAProxy.
 
-New crates: `rustls` (ring), `tokio-rustls`, `rustls-platform-verifier`, later `rcgen`; all Apache-2.0, MIT or ISC, which `deny.toml` allows.
+New crates: `rustls` (aws-lc-rs), `tokio-rustls`, `rustls-platform-verifier`, later `rcgen`; all Apache-2.0, MIT or ISC, which `deny.toml` allows.
 
 ### Phase 1 tested
 

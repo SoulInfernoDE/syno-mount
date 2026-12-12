@@ -101,8 +101,7 @@ fn random_password() -> Result<String, Error> {
         b"!#%+-=?@^_~",
     ];
     let mut bytes = [0u8; 48];
-    ring::rand::SecureRandom::fill(&ring::rand::SystemRandom::new(), &mut bytes)
-        .map_err(|_| Error::Unexpected("no system randomness".into()))?;
+    getrandom::fill(&mut bytes).map_err(|_| Error::Unexpected("no system randomness".into()))?;
     let mut password: Vec<u8> = (0..24)
         .map(|i| {
             let class = CLASSES[i % CLASSES.len()];

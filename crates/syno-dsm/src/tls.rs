@@ -130,7 +130,9 @@ impl ServerCertVerifier for PinningVerifier {
 pub(crate) fn client_config(
     pinned: Option<String>,
 ) -> Result<(rustls::ClientConfig, VerdictSlot), rustls::Error> {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    // rustls' own default provider. It offers the post-quantum hybrid X25519MLKEM768
+    // first; a server that does not know it picks one of the classic groups.
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let system = Arc::new(rustls_platform_verifier::Verifier::new(provider.clone())?);
     let verdict = Arc::new(Mutex::new(None));
     let verifier = PinningVerifier {
@@ -161,5 +163,20 @@ mod tests {
                     .chars()
                     .all(|c| c.is_ascii_digit() || c.is_ascii_uppercase())
         }));
+    }
+
+    #[test]
+    fn offers_post_quantum_key_exchange_first() {
+        let (config, _) = client_config(None).unwrap();
+        let groups: Vec<_> = config
+            .crypto_provider()
+            .kx_groups
+            .iter()
+            .map(|group| group.name())
+            .collect();
+        assert_eq!(groups.first(), Some(&rustls::NamedGroup::X25519MLKEM768));
+        // For a DSM whose web server only knows the classic groups.
+        assert!(groups.contains(&rustls::NamedGroup::X25519));
+        assert!(groups.contains(&rustls::NamedGroup::secp256r1));
     }
 }

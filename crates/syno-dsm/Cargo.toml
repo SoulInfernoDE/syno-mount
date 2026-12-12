@@ -10,10 +10,10 @@ authors.workspace = true
 publish = false
 
 [dependencies]
+getrandom = "0.3.4"
 reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "json", "form", "cookies"] }
-rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
 rustls-platform-verifier = "0.7"
-ring = "0.17"
 serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.10"
@@ -22,7 +22,7 @@ tokio = { version = "1.54.1", features = ["time"] }
 url = "2"
 
 [dev-dependencies]
-rcgen = "0.14"
+rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 wiremock = "0.6"
 

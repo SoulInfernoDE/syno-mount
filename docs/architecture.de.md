@@ -43,7 +43,7 @@ Eine Adresse zählt nur, wenn dort SSH antwortet: Die ersten Bytes müssen das S
 
 Der Dienst hat `Restart=on-failure`, systemd versucht es also alle 10 Sekunden erneut, solange das NAS weg ist.
 
-Eine Internet-Adresse kann **hinter einem Reverse-Proxy** liegen (`tunnel` in `mounts.json`). Dann heißt „erreichbar“: TLS zum Proxy und das SSH-Banner des NAS dahinter, und sshfs bekommt `ProxyCommand='<programm>' tunnel <id>`: `syno-mount tunnel` öffnet TLS mit dem ALPN-Protokoll `syno-mount-ssh` (rustls, ring) und verbindet es mit Standardein- und -ausgabe von ssh. Alles andere, auch der festgehaltene Host-Key, bleibt, wie es ist. Siehe [https-tunnel.de.md](https-tunnel.de.md).
+Eine Internet-Adresse kann **hinter einem Reverse-Proxy** liegen (`tunnel` in `mounts.json`). Dann heißt „erreichbar“: TLS zum Proxy und das SSH-Banner des NAS dahinter, und sshfs bekommt `ProxyCommand='<programm>' tunnel <id>`: `syno-mount tunnel` öffnet TLS mit dem ALPN-Protokoll `syno-mount-ssh` (rustls, aws-lc-rs) und verbindet es mit Standardein- und -ausgabe von ssh. Alles andere, auch der festgehaltene Host-Key, bleibt, wie es ist. Siehe [https-tunnel.de.md](https-tunnel.de.md).
 
 ## Agent
 
